@@ -2,9 +2,8 @@
 
 namespace Database\Seeders;
 
-use App\Models\CityTemperature;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\CityTemperature;
 
 class UserWeatherSeeder extends Seeder
 {
@@ -13,23 +12,26 @@ class UserWeatherSeeder extends Seeder
      */
     public function run(): void
     {
-       $city = $this->command->getOutput()->ask('what city do you want?');
-       if($city === null ){
-           $this->command->error('you must enter a city');
+        // Traži unos grada
+        $city = $this->command->ask('What city do you want?');
+        if (empty($city)) {
+            $this->command->error('You must enter a city!');
+            return; // prekida seeder
+        }
 
-       }
+        // Traži unos temperature
+        $temperature = $this->command->ask('What temperature do you want?');
+        if (empty($temperature)) {
+            $this->command->error('You must enter a temperature!');
+            return; // prekida seeder
+        }
 
-       $temperature = $this->command->ask('what temperature do you want?');
+        // Kreira zapis u bazi
+        CityTemperature::create([
+            'city' => $city,
+            'temperature' => $temperature,
+        ]);
 
-       if($temperature === null){
-              $this->command->error('you must enter a temperature');
-       }
-       CityTemperature::create([
-           'city' => $city,
-           'temperature' => $temperature,
-       ]);
-
-       $this->command->info("you have successfully added $city with temperature of $temperature   to the database");
+        $this->command->info("You have successfully added $city with temperature $temperature to the database.");
     }
-
 }
