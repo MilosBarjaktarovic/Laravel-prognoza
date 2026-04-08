@@ -18,6 +18,12 @@ class UserWeatherSeeder extends Seeder
             $this->command->error('You must enter a city!');
             return; // prekida seeder
         }
+        // Provjerava da li grad već postoji u bazi
+        $cityExists = CityTemperature::where('city', $city)->exists();
+        if ($cityExists) {
+            $this->command->error("The city {$city} already exists in the database!");
+            return; // prekida seeder
+        }
 
         // Traži unos temperature
         $temperature = $this->command->ask('What temperature do you want?');
@@ -25,6 +31,9 @@ class UserWeatherSeeder extends Seeder
             $this->command->error('You must enter a temperature!');
             return; // prekida seeder
         }
+
+
+
 
         // Kreira zapis u bazi
         CityTemperature::create([

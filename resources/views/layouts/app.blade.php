@@ -9,9 +9,11 @@
 </head>
 <body class="bg-light">
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+
     <div class="container">
         <a class="navbar-brand" href="{{ route('cities.index') }}">Admin Panel</a>
     </div>
+
 </nav>
 
 <div class="container">

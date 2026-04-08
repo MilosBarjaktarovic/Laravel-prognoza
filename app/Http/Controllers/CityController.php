@@ -56,4 +56,11 @@ class CityController extends Controller
 
         return redirect()->route('cities.index')->with('success', 'Grad je obrisan!');
     }
+
+    public function showDate(){
+        $forecasts = \App\Models\Forecast::with('city')->get();
+        $today = now();
+
+        return view('prognoza', compact('forecasts', 'today'));
+    }
 }

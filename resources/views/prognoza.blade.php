@@ -9,6 +9,7 @@
             <tr>
                 <th>Grad</th>
                 <th>Temperatura (°C)</th>
+                <th>Datum</th>
             </tr>
             </thead>
             <tbody>
@@ -16,6 +17,7 @@
                 <tr>
                     <td>{{ $city->city }}</td>
                     <td>{{ $city->temperature }}°C</td>
+                    <td>{{ \Carbon\Carbon::parse($city->date)->format('d.m.Y') }}</td>
                 </tr>
             @endforeach
             </tbody>
