@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\City;
 use App\Models\CityTemperature;
 use Illuminate\Database\Seeder;
 
@@ -9,16 +10,20 @@ class WeatherSeeder extends Seeder
 {
     public function run(): void
     {
-        $prognoza = [
-            'Kladovo' => 32,
-            'Zrenjanin' => 30,
-            'Leskovac' => 28,
-        ];
+        $cities = City::all();
 
-        foreach ($prognoza as $city => $temperature) {
+        foreach ($cities as $city) {
+
+            $exists = CityTemperature::where('city', $city->name)->first();
+
+            if ($exists !== null) {
+                $this->command->error('City ' . $city->name . ' already has a temperature. Skipping.');
+                continue;
+            }
+
             CityTemperature::create([
-                'city' => $city,
-                'temperature' => $temperature,
+                'city' => $city->name,
+                'temperature' => rand(15, 30),
             ]);
         }
     }
