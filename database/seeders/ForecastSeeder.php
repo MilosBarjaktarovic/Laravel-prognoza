@@ -10,13 +10,22 @@ class ForecastSeeder extends Seeder
 {
     public function run()
     {
-        $cities = City::all();
+        $cities = \App\Models\City::all();
 
         foreach ($cities as $city) {
-            for ($i = 0; $i < 5; $i++) {
+
+            // početna temperatura
+            $temp = rand(15, 30);
+            $temp = max(15, min(30, $temp));
+
+            for ($i = 1; $i <= 5; $i++) {
+
+                // temperatura ide gore/dole malo (realno)
+                $temp += rand(-2, 2);
+
                 Forecast::create([
                     'city_id' => $city->id,
-                    'temperature' => rand(10, 35),
+                    'temperature' => $temp,
                     'date' => now()->addDays($i)->toDateString()
                 ]);
             }
