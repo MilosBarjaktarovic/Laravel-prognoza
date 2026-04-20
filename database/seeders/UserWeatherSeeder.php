@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\CityTemperature;
+use Illuminate\Database\Seeder;
 
 class UserWeatherSeeder extends Seeder
 {

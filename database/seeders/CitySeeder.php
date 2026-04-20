@@ -2,10 +2,11 @@
 
 namespace Database\Seeders;
 
+use App\Models\City;
 use Faker\Factory;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use App\Models\City; // <-- ovde veliko A u App
+
+// <-- ovde veliko A u App
 
 class CitySeeder extends Seeder
 {

@@ -2,9 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
-use App\Models\City;
 use App\Models\Forecast;
+use Illuminate\Database\Seeder;
 
 class ForecastSeeder extends Seeder
 {
@@ -22,11 +21,18 @@ class ForecastSeeder extends Seeder
 
                 // temperatura ide gore/dole malo (realno)
                 $temp += rand(-2, 2);
+                $weatherTypes = Forecast::WEATHER_TYPES[rand(0,2)];
+                $probability = null;
 
+                if($weatherTypes == 'rainy' || $weatherTypes == 'snowy'){
+                    $probability = rand(1, 100);
+                }
                 Forecast::create([
                     'city_id' => $city->id,
                     'temperature' => $temp,
-                    'date' => now()->addDays($i)->toDateString()
+                    'date' => now()->addDays($i)->toDateString(),
+                    'weather_type' => $weatherTypes,
+                    'probability' => $probability
                 ]);
             }
         }

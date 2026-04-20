@@ -1,18 +1,29 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\CityController;
+use App\Http\Controllers\ProfileController;
 use App\Models\CityTemperature;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ForecastController;
 
 // Home page
 Route::get('/', function () {
     return view('welcome');
 });
 
+
+Route::get('/forecast', [ForecastController::class, 'index']);
+Route::post('/forecast', [ForecastController::class, 'store']);
+
+Route::get('/forecast', [ForecastController::class, 'index']);
+Route::get('/forecast/{city}', [ForecastController::class, 'show'])->name('forecast.show');
+
+Route::get('/', [ForecastController::class, 'index']);
+
 // Prognoza prikaz svih gradova (nije admin)
 Route::get('/prognoza', function () {
     $cities = CityTemperature::all();
+
     return view('prognoza', compact('cities'));
 });
 
