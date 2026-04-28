@@ -9,11 +9,7 @@ class City extends Model
     protected $fillable = ['name'];
 
     public function forecasts()
-
     {
         return $this->hasMany(Forecast::class);
     }
-
-
-
 }

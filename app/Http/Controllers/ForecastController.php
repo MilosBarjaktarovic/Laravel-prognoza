@@ -8,28 +8,25 @@ use Illuminate\Http\Request;
 
 class ForecastController extends Controller
 {
-    // 📄 PRIKAZ STRANICE
     public function index()
     {
-        // uzmi sve gradove + njihove prognoze
-        $cities = City::with('forecasts')->get();
+        $cities = City::with(['forecasts' => function ($query) {
+            $query->orderBy('date', 'asc');
+        }])->get();
 
         return view('forecast', compact('cities'));
     }
 
-    // 💾 ČUVANJE PODATAKA IZ FORME
     public function store(Request $request)
     {
-        // (opciono ali preporučeno) validacija
         $request->validate([
             'city_id' => 'required|exists:cities,id',
             'temperature' => 'required|numeric',
-            'weather_type' => 'required|in:sunny,rain,snow',
+            'weather_type' => 'required|in:sunny,rain,snow,cloudy', // 👈 DODATO
             'probability' => 'nullable|integer|min:0|max:100',
             'date' => 'required|date',
         ]);
 
-        // upis u bazu
         Forecast::create([
             'city_id' => $request->city_id,
             'temperature' => $request->temperature,
@@ -38,7 +35,6 @@ class ForecastController extends Controller
             'date' => $request->date,
         ]);
 
-        // vrati nazad na stranicu
-        return redirect('/forecast')->with('success', 'Uspešno sačuvano!');
+        return redirect('/forecast');
     }
 }
