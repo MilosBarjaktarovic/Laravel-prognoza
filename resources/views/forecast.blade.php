@@ -6,7 +6,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     <style>
-        body { font-family: Arial; background: #f4f6f8; padding: 20px; }
+        body {
+            font-family: Arial, serif; background: #f4f6f8; padding: 20px; }
 
         .container {
             display: flex;
@@ -39,6 +40,12 @@
 </head>
 
 <body>
+
+<form method="GET" action="/forecast" style="margin-bottom: 20px;">
+
+    <input type="text" name="search" value="{{$search ?? ''}}" placeholder="Pretraži grad">
+    <button>Pretraži</button>
+</form>
 
 <h2>Dodaj prognozu</h2>
 

@@ -8,13 +8,19 @@ use Illuminate\Http\Request;
 
 class ForecastController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        $search = $request->search;
+
         $cities = City::with(['forecasts' => function ($query) {
             $query->orderBy('date', 'asc');
-        }])->get();
+        }])
+            ->when($search, function ($query) use ($search) {
+                $query->where('name', 'like', "%$search%");
+            })
+            ->get();
 
-        return view('forecast', compact('cities'));
+        return view('forecast', compact('cities', 'search'));
     }
 
     public function store(Request $request)
