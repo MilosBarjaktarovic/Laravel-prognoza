@@ -21,8 +21,10 @@
         <tbody>
         @foreach($cities as $city)
             <tr>
-                <td>{{ $city->city }}</td>
-                <td>{{ $city->temperature }}°C</td>
+                <td>{{ $city->name }}</td>
+                <td>
+                    {{ optional($city->forecasts->last())->temperature ?? 'N/A' }}°C
+                </td>
                 <td>
                     <a href="{{ route('cities.edit', $city->id) }}" class="btn btn-sm btn-info">Edit</a>
 

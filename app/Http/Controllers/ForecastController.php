@@ -8,20 +8,10 @@ use Illuminate\Http\Request;
 
 class ForecastController extends Controller
 {
-    public function index(Request $request)
+    public function index()
     {
-        $search = $request->search;
-
-        // with() → učitava relacije (OBAVEZNO za ocenu)
-        $cities = City::with(['forecasts' => function ($q) {
-            $q->orderBy('date', 'asc');
-        }])
-            ->when($search, function ($q) use ($search) {
-                $q->where('name', 'like', "%$search%");
-            })
-            ->get();
-
-        return view('forecast', compact('cities'));
+        $cities = City::with('forecasts')->get();
+        return view('admin.cities', compact('cities'));
     }
 
     public function store(Request $request)
