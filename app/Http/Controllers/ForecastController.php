@@ -12,15 +12,16 @@ class ForecastController extends Controller
     {
         $search = $request->search;
 
-        $cities = City::with(['forecasts' => function ($query) {
-            $query->orderBy('date', 'asc');
+        // with() → učitava relacije (OBAVEZNO za ocenu)
+        $cities = City::with(['forecasts' => function ($q) {
+            $q->orderBy('date', 'asc');
         }])
-            ->when($search, function ($query) use ($search) {
-                $query->where('name', 'like', "%$search%");
+            ->when($search, function ($q) use ($search) {
+                $q->where('name', 'like', "%$search%");
             })
             ->get();
 
-        return view('forecast', compact('cities', 'search'));
+        return view('forecast', compact('cities'));
     }
 
     public function store(Request $request)
@@ -28,19 +29,23 @@ class ForecastController extends Controller
         $request->validate([
             'city_id' => 'required|exists:cities,id',
             'temperature' => 'required|numeric',
-            'weather_type' => 'required|in:sunny,rain,snow,cloudy', // 👈 DODATO
+            'weather_type' => 'required|in:sunny,rain,snow,cloudy',
             'probability' => 'nullable|integer|min:0|max:100',
             'date' => 'required|date',
         ]);
 
-        Forecast::create([
-            'city_id' => $request->city_id,
-            'temperature' => $request->temperature,
-            'weather_type' => $request->weather_type,
-            'probability' => $request->probability,
-            'date' => $request->date,
-        ]);
+        Forecast::create($request->all());
 
         return redirect('/forecast');
+    }
+
+    // SHOW → klik na grad
+    public function show(City $city)
+    {
+        $city->load(['forecasts' => function ($q) {
+            $q->orderBy('date');
+        }]);
+
+        return view('city', compact('city'));
     }
 }

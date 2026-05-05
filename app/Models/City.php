@@ -8,6 +8,7 @@ class City extends Model
 {
     protected $fillable = ['name'];
 
+    // OneToMany → jedan grad ima više prognoza
     public function forecasts()
     {
         return $this->hasMany(Forecast::class);

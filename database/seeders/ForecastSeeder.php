@@ -10,31 +10,19 @@ class ForecastSeeder extends Seeder
 {
     public function run()
     {
-        $cities = \App\Models\City::all();
+        $cities = City::all();
 
         foreach ($cities as $city) {
 
-            $lastTemp = rand(10, 25); // prva temperatura
+            $lastTemp = rand(10, 25);
 
             for ($i = 0; $i < 5; $i++) {
 
                 $types = ['sunny', 'cloudy', 'rain', 'snow'];
                 $type = collect($types)->random();
 
-                // BONUS: nova temperatura max ±5
                 $temp = rand($lastTemp - 5, $lastTemp + 5);
-
-                // ograničenja po tipu vremena
-                if ($type == 'cloudy') {
-                    $temp = min($temp, 15);
-                } elseif ($type == 'rain') {
-                    $temp = min($temp, 30);
-                } elseif ($type == 'snow') {
-                    $temp = min($temp, 1);
-                }
-
-                // da ne ide ispod -10
-                $temp = max($temp, -10);
+                $temp = max(-10, min(35, $temp));
 
                 Forecast::create([
                     'city_id' => $city->id,
@@ -44,7 +32,7 @@ class ForecastSeeder extends Seeder
                     'date' => now()->addDays($i),
                 ]);
 
-                $lastTemp = $temp; // pamti za sledeći krug
+                $lastTemp = $temp;
             }
         }
     }

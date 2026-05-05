@@ -3,24 +3,21 @@
 use App\Http\Controllers\CityController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ForecastController;
-use App\Models\CityTemperature;
+use App\Models\Forecast;
 use Illuminate\Support\Facades\Route;
 
-// 👉 GLAVNA STRANICA (biraj jednu!)
-Route::get('/', [ForecastController::class, 'index']);
 
-// 👉 FORECAST
+// početna → samo search
+Route::get('/', function () {
+    return view('search');
+});
+
+// rezultati
 Route::get('/forecast', [ForecastController::class, 'index']);
 Route::post('/forecast', [ForecastController::class, 'store']);
 
-// 👉 ako koristiš show
-Route::get('/forecast/{city}', [ForecastController::class, 'show'])->name('forecast.show');
-
-// 👉 STARA VEŽBA (ostavi ako ti treba)
-Route::get('/prognoza', function () {
-    $cities = CityTemperature::all();
-    return view('prognoza', compact('cities'));
-});
+// detalji grada
+Route::get('/forecast/{city}', [ForecastController::class, 'show']);
 
 // 👉 DASHBOARD
 Route::get('/dashboard', function () {
