@@ -3,6 +3,7 @@
 use App\Http\Controllers\CityController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ForecastController;
+use App\Http\Controllers\UserCityController;
 use App\Models\Forecast;
 use Illuminate\Support\Facades\Route;
 
@@ -26,6 +27,12 @@ Route::get('/dashboard', function () {
 
 // 👉 AUTH
 Route::middleware('auth')->group(function() {
+
+    Route::post('/follow-city/{cityId}', [UserCityController::class, 'add'])->name('cities.follow');
+
+    Route::get('/my-cities',
+        [UserCityController::class, 'myCities'])
+        ->name('my.cities');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

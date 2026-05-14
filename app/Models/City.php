@@ -13,4 +13,9 @@ class City extends Model
     {
         return $this->hasMany(Forecast::class);
     }
+
+    public function users()
+    {
+        return $this->belongsToMany(User::class, 'user_cities');
+    }
 }

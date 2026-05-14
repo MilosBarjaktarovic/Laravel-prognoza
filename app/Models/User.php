@@ -46,4 +46,10 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    public function cities()
+    {
+        return $this->belongsToMany(City::class, 'user_cities');
+    }
+
+
 }
