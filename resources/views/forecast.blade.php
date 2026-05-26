@@ -1,31 +1,52 @@
-<h2>Gradovi</h2>
+@extends('layouts.app')
 
-@foreach($cities as $city)
+@section('content')
 
-    <h3>
-        <a href="/forecast/{{ $city->id }}">
-            {{ $city->name }}
-        </a>
-    </h3>
+    <div class="container mt-5">
 
-    <ul>
-        @foreach($city->forecasts as $forecast)
+        <div class="row justify-content-center">
 
-            @php
-                $temp = $forecast->temperature;
+            <div class="col-md-6">
 
-                if ($temp < 0) $class = 'cold';
-                elseif ($temp <= 15) $class = 'cool';
-                elseif ($temp <= 25) $class = 'warm';
-                else $class = 'hot';
-            @endphp
+                <div class="card shadow-lg border-0 rounded-4 text-center p-4">
 
-            <li>
-                {{ $forecast->date }} -
-                <span class="{{ $class }}">{{ $temp }}°C</span>
-            </li>
+                    <h1 class="mb-3">
+                        {{ $weather['location']['name'] }}
+                    </h1>
 
-        @endforeach
-    </ul>
+                    <h2 class="display-4 fw-bold">
+                        {{ $weather['current']['temp_c'] }}°C
+                    </h2>
 
-@endforeach
+                    <p class="fs-4 text-muted">
+
+                        {{ $weather['current']['condition']['text'] }}
+
+                    </p>
+
+                    <img
+                        src="https:{{ $weather['current']['condition']['icon'] }}"
+                        alt="Weather icon"
+                        style="width:100px;height:100px;margin:auto;"
+                    >
+
+                    <div class="mt-4">
+
+                        <a href="/"
+                           class="btn btn-primary rounded-pill px-4">
+
+                            ⬅ Nazad
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+@endsection

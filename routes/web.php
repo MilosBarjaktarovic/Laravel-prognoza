@@ -13,6 +13,8 @@ Route::get('/', function () {
     return view('search');
 });
 
+Route::get('/forecast', [ForecastController::class, 'index']);
+
 // rezultati
 Route::get('/forecast', [ForecastController::class, 'index']);
 Route::post('/forecast', [ForecastController::class, 'store']);

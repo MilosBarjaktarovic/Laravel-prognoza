@@ -1,11 +1,24 @@
-<!DOCTYPE html>
-<html>
-<body style="display:flex;justify-content:center;align-items:center;height:100vh;">
+@extends('layouts.app')
 
-<form method="GET" action="/forecast">
-    <input type="text" name="search" placeholder="Unesi grad">
-    <button>Pretraži</button>
-</form>
+@section('content')
 
-</body>
-</html>
+    <div class="container">
+
+        <h1>Weather Search</h1>
+
+        <form action="/forecast" method="GET">
+
+            <input type="text"
+                   name="city"
+                   class="form-control mb-3"
+                   placeholder="Unesi grad">
+
+            <button class="btn btn-primary">
+                Search
+            </button>
+
+        </form>
+
+    </div>
+
+@endsection
